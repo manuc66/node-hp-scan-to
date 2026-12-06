@@ -176,6 +176,11 @@ All notable changes to this project are documented in this file.
 
 ### Fixed
 
+- **A stalled Nextcloud, Paperless or S3 server no longer hangs the scan
+  job forever**: upload requests had no timeout, so an unreachable or
+  unresponsive target left the job (and the jobs queued behind it) waiting
+  indefinitely. Each upload request now gives up after 2 minutes.
+
 - **A flatbed scan is no longer lost when adding the next page fails**: when
   the printer rejects the job for an extra page (503 while it is still busy)
   or the event channel drops between pages, `listen` now keeps the pages it
