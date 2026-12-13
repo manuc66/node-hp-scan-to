@@ -58,4 +58,15 @@ describe("ScanStatus", () => {
       expect(scanStatus.isLoaded()).to.be.eq(false);
     });
   });
+  describe("Parsing a scanStatus with ScannerState AdfError", () => {
+    it("does not throw and reports AdfError", async () => {
+      const content = `<?xml version="1.0" encoding="UTF-8"?>
+<ScanStatus xmlns="http://www.hp.com/schemas/imaging/con/cnx/scan/2008/08/19">
+    <ScannerState>AdfError</ScannerState>
+    <AdfState>Jammed</AdfState>
+</ScanStatus>`;
+      const scanStatus = await ScanStatus.createScanStatus(content);
+      expect(scanStatus.scannerState).to.be.eq("AdfError");
+    });
+  });
 });
