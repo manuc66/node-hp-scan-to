@@ -7,7 +7,7 @@ allowBuilds:
 # glob 14 because glob 13 relies on minimatch returning RegExp instances
 # for magic pattern portions.
 overrides:
-  glob: ^14.0.4
+  glob: ^15.0.0
   minimatch: ^11.0.5
 
 minimumReleaseAgeExclude:
