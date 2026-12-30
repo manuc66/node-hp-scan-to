@@ -4,7 +4,7 @@ All notable changes to this project are documented in this file.
 
 > **Note:** all public communication on this repository is done in English.
 
-## [Unreleased]
+## [1.12.0] - 2026-12-30
 
 ### Added
 
