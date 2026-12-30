@@ -66,6 +66,7 @@ Unlike the original HP program, `node-hp-scan-to` is cross-platform and can be r
   - [Paperless-ngx](#paperless-ngx)
   - [Configure](#configure)
     - [One configuration file or one per printer](#one-configuration-file-or-one-per-printer)
+- [Code signing policy](#code-signing-policy)
 - [Troubleshooting](#troubleshooting)
 - [Build Source Code](#build-source-code)
   - [Debugging](#debugging)
@@ -182,7 +183,7 @@ launchctl load ~/Library/LaunchAgents/io.github.manuc66.node-hp-scan-to.plist
 
 Notes:
 
-- **Windows**: SmartScreen may warn about an unsigned executable — click _More info_ → _Run anyway_
+- **Windows**: SmartScreen may warn about the installer — click _More info_ → _Run anyway_. It is Authenticode-signed through SignPath once the SignPath Foundation certificate is issued (see [Code signing policy](#code-signing-policy)); before that it is unsigned.
 - **macOS**: the app is unsigned and un-notarized, so Gatekeeper may block it on first run. Either right-click → _Open_, or clear the quarantine flag with `xattr -cr /Applications/node-hp-scan-to.app`
 
 ### Using Debian / RPM packages
@@ -1240,6 +1241,22 @@ RestartSec=5
 ```
 
 Here `/etc/node-hp-scan-to/officejet/default.json` is a flat configuration file for that printer (no `printers` block), and `local.json` in the same directory stays private to that instance. With a shared file, per-printer overrides belong in the printer entry or a profile, because `local.json` applies to every instance. In Docker Compose, use the same split: one service per printer, either mounting the shared configuration and setting `PRINTER`, or mounting a per-service directory.
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+
+- **Authors and reviewers**: [manuc66](https://github.com/manuc66). Changes from anyone else go through a pull request reviewed by a maintainer before merge.
+- **Approvers**: [manuc66](https://github.com/manuc66). Every signing request is approved manually before a release is signed.
+
+Windows installers (`setup-node-hp-scan-to-v*.exe`) are the only artifacts signed with Authenticode. They are built by the `Publish` workflow from this repository, and only that CI-built installer is submitted to SignPath; the private key stays in SignPath's hardware security module and is never available to the project. The certificate is issued by SignPath Foundation, so releases ship the installer unsigned until it is issued. Linux, macOS and npm artifacts are not Authenticode-signed.
+
+This program does not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. It sends no telemetry or analytics and contacts no project-operated server. Precisely:
+
+- `discover`, and `-n/--name` when resolving a printer by name, browse mDNS/Bonjour services with multicast DNS on the local network (UDP 5353);
+- the printer is then contacted directly over HTTP or HTTPS. An address passed with `-a/--address` is used as given, so it may be on another subnet, behind a VPN, or any other address reachable from the host — it is not restricted to the local network;
+- scans are uploaded only to the targets explicitly configured (Paperless-ngx, Nextcloud, S3, webhook), and post-processing runs only the command configured.
+
+See [Scope and Limitations](#scope-and-limitations) and the Linux networking notes above for the exact ports and endpoints.
 
 ## Troubleshooting
 
