@@ -14,8 +14,8 @@ let
   # together with `version` when cutting a new release; they match the
   # SHA256SUMS.txt file attached to the GitHub release.
   hashes = {
-    x86_64-linux = "sha256-brvi4VlPwArblSRFw1ZZAuGEPehqb1STDSH5/ZoSBWs=";
-    aarch64-linux = "sha256-SuAGtsPdTla02lAXd7KKkRgs5X0iHJ6OdIwKKJzpQU4=";
+    x86_64-linux = "sha256-ucnW0Hzc3c+9Mr26eupbQ2k7RPpd7PAvLx2IOgrVpfc=";
+    aarch64-linux = "sha256-36SHl6M9l8S8RJaRCHq+sWvpZO7ei+ppatYOmcB/+oY=";
   };
 
   bunArch = if stdenv.hostPlatform.isx86_64 then "x64" else "arm64";
