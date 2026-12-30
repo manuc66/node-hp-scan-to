@@ -8,6 +8,7 @@ import type { PaperlessConfig } from "./PaperlessConfig.js";
 import type { ScanConfig } from "../type/scanConfigs.js";
 import type { PostCommand } from "../postCommand.js";
 import { getLoggerForFile } from "../logger.js";
+import { UPLOAD_TIMEOUT_MS } from "../uploadTimeout.js";
 
 const logger = getLoggerForFile(import.meta.url);
 
@@ -157,6 +158,7 @@ async function uploadToPaperless(
         ...form.getHeaders(),
         Authorization: `Token ${authToken}`,
       },
+      timeout: UPLOAD_TIMEOUT_MS,
     });
 
     logger.info(

@@ -5,6 +5,7 @@ import type { S3Config } from "./S3Config.js";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { getLoggerForFile } from "../logger.js";
+import { UPLOAD_TIMEOUT_MS } from "../uploadTimeout.js";
 
 const logger = getLoggerForFile(import.meta.url);
 
@@ -259,6 +260,7 @@ async function uploadToS3(
       url: url.toString(),
       headers,
       data: fileBuffer,
+      timeout: UPLOAD_TIMEOUT_MS,
     });
     logger.info(
       `Document successfully uploaded to S3. (Bucket: ${s3Config.bucket}, Key: ${key})`,

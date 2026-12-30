@@ -4,6 +4,7 @@ import type { NextcloudConfig } from "./NextcloudConfig.js";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { getLoggerForFile } from "../logger.js";
+import { UPLOAD_TIMEOUT_MS } from "../uploadTimeout.js";
 
 const logger = getLoggerForFile(import.meta.url);
 
@@ -92,6 +93,7 @@ async function uploadToNextcloud(
       url: uploadUrl,
       auth,
       data: fileBuffer,
+      timeout: UPLOAD_TIMEOUT_MS,
     });
 
     let action: string;
@@ -139,6 +141,7 @@ async function checkNextcloudFolderExists(
       url: folderUrl,
       auth,
       headers: { Depth: 0 },
+      timeout: UPLOAD_TIMEOUT_MS,
     });
     logger.info(`Found upload folder '${uploadFolder}' in Nextcloud`);
   } catch (error) {
